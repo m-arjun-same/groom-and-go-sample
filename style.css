@@ -537,3 +537,49 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .circ-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 @media(max-width:900px){.circ-card{width:272px;height:440px;margin:-220px 0 0 -136px;top:60%}.poster-h span{font-size:42px}.poster-micro{top:126px}.poster-pet{height:292px}.poster-phone{top:150px;height:240px;width:124px}.poster-mini{top:232px}.circ-stage{padding-top:44px}}
 @media(max-width:900px){.circ-stage{padding-top:86px}.poster-sec-h{font-size:34px!important}.circ-card{top:62%}}
+
+/* v21 Fluffy hero exact + sections poster system */
+.hero3.fluffy{background:radial-gradient(ellipse 80% 65% at 50% 38%,#1a1a1a,#000 72%);color:#fff;min-height:100svh}
+.fl-word{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:15vw;letter-spacing:-.03em;white-space:nowrap;color:rgba(255,255,255,.13);z-index:1;line-height:.9}
+.fl-dog{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:92svh;z-index:2;filter:drop-shadow(0 34px 34px rgba(0,0,0,.7));transition:transform .4s ease}
+.hero3.fluffy:hover .fl-dog{transform:translateX(-50%) translateY(-8px) scale(1.015)}
+.fl-left{position:absolute;left:48px;top:17%;z-index:4;max-width:430px}
+.fl-kick{color:#ff8a1e;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.fl-left h1{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:clamp(52px,5.6vw,86px);line-height:.98;letter-spacing:-.03em;margin:16px 0}
+.fl-left h1 span{color:#ff8a1e}
+.fl-sub{color:rgba(255,255,255,.78);font:400 16px/1.6 Inter,system-ui,sans-serif;max-width:350px}
+.fl-cta{display:flex;gap:16px;align-items:center;margin-top:28px}
+.fl-btn{background:#ff8a1e;color:#111;text-decoration:none;font:800 15px Inter,system-ui,sans-serif;padding:16px 30px;border-radius:99px}
+.fl-stat{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:16px;padding:10px 16px}
+.fl-stat b{font:800 20px Inter,system-ui,sans-serif}.fl-stat small{color:rgba(255,255,255,.75);font-size:11px;line-height:1.4}
+.fl-card{position:absolute;right:48px;top:24%;z-index:4;width:300px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);border-radius:22px;padding:14px;color:#fff;text-decoration:none}
+.fl-pets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fl-pets img{width:100%;height:86px;object-fit:cover;object-position:top;border-radius:14px;background:#111}
+.fl-card-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.fl-card-row h3{font:800 20px Inter,system-ui,sans-serif}.fl-card-row p{color:rgba(255,255,255,.72);font-size:13px;margin-top:3px}
+.fl-card-row span{flex:0 0 42px;height:42px;border-radius:50%;background:#ff8a1e;color:#111;display:grid;place-items:center;font-weight:900}
+.fl-corner{position:absolute;bottom:36px;z-index:4;color:rgba(255,255,255,.72);font:600 12px/1.6 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.fl-corner.l{left:48px}.fl-corner.r{right:48px;text-align:right}
+nav .logo{color:#fff}
+@media(max-width:900px){
+ .fl-left{left:20px;right:20px;top:104px;max-width:none}
+ .fl-left h1{font-size:46px}.fl-sub{font-size:14px;max-width:300px}
+ .fl-dog{height:62svh;left:58%}
+ .fl-card{right:16px;top:auto;bottom:96px;width:210px;padding:10px}
+ .fl-pets img{height:56px}.fl-card-row h3{font-size:16px}
+ .fl-corner{display:none}.fl-word{font-size:19vw;bottom:8%}
+ .fl-stat{display:none}
+}
+/* sections: same cinematic poster system */
+.dark{background:radial-gradient(ellipse 90% 60% at 50% 0%,#0d2a5e,#020a1c 70%);color:#fff}
+.dark h2.big,.arc-title{font-family:Inter,system-ui,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.dark .eyebrow{color:#19b6ff}
+.arc-sec{background:radial-gradient(ellipse 90% 65% at 50% 30%,#123a7d,#020a1c 72%)!important;color:#fff}
+.arc-title{background:linear-gradient(90deg,#14b8ff,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.arc-strip div{border:1px solid rgba(120,190,255,.35);border-radius:14px;background:rgba(255,255,255,.06)}
+.ba{border-radius:22px;border:1px solid rgba(120,190,255,.4)}
+.flip img{border-radius:18px}
+.groom-grid h3{font-family:Inter,system-ui,sans-serif;font-weight:800;text-transform:uppercase}
+.tst-big{background:linear-gradient(90deg,#14b8ff,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{background:#020a1c;color:#fff}
+footer a{color:#19b6ff}
