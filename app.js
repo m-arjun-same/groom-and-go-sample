@@ -1,0 +1,151 @@
+const WA='https://wa.me/971552450910';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* menu */
+const ov=$('#overlay'),mb=$('#menuBtn');
+mb.onclick=()=>{const o=ov.classList.toggle('open');mb.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''};
+$$('#overlay a').forEach(a=>a.onclick=()=>{ov.classList.remove('open');document.body.style.overflow='';mb.textContent='Menu'});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* flip cards */
+$$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('flipped'));
+
+/* ---- landing: pinned services ---- */
+const SERVICES=[
+ {n:'Full Grooming',img:'assets/s09.webp',alt:'Poodle being scissor-finished',d:'Haircut or shave, wash and blow-dry, nails, ears, eyes, teeth and perfume. The complete reset, at your door.',p:'From AED 230'},
+ {n:'Basic Grooming',img:'assets/s10.jpg',alt:'Dog enjoying a shower in the van',d:'Wash and blow-dry, nail clipping and filing, ear and eye cleaning, brushing and perfume.',p:'From AED 180'},
+ {n:'Shower & Blowdry',img:'assets/s08.jpg',alt:'Spaniel covered in shampoo foam',d:'A deep wash, a proper blow-dry, a brush-out and a spritz of perfume. For the weeks between cuts.',p:'From AED 150'},
+ {n:'Haircut & Shave',img:'assets/s05.jpg',alt:'Small dog getting a scissor cut',d:'Cut or shave to your brief, brushed out and finished with perfume. No shower, all shape.',p:'From AED 150'},
+ {n:'Cat Grooming',img:'assets/s03.webp',alt:'White cat calm on the grooming table',d:'Gentle, dog-free and unhurried. Shower, cut, basic or full — priced AED 150 to 230.',p:'AED 150–230'},
+ {n:'Bird & Rabbit',img:'assets/s16.jpg',alt:'Red parrot portrait',d:'Feather trim, beak and nails for birds; a gentle wash, brush and nail care for rabbits.',p:'AED 150'},
+];
+const pin=$('#svcPin');
+if(pin){
+ const rail=$('#svcRail'),txt=$('#svcText'),dots=$('#svcDots');
+ rail.innerHTML=SERVICES.map(s=>`<figure><img src="${s.img}" alt="${s.alt}"></figure>`).join('');
+ dots.innerHTML=SERVICES.map(()=>'<i></i>').join('');
+ let cur=-1;
+ const setText=i=>{if(i===cur)return;cur=i;const s=SERVICES[i];
+  txt.innerHTML=`<span class="svc-num">0${i+1}</span><h2>${s.n}</h2><p>${s.d}</p><p class="svc-price">${s.p} · VAT included</p><a class="svc-view" href="services.html">View →</a>`;
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));};
+ const onScroll=()=>{
+  const r=pin.getBoundingClientRect(),total=pin.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total)),f=p*(SERVICES.length-1);
+  const figs=[...rail.children],step=figs[0].offsetWidth+innerWidth*.09;
+  rail.style.transform=`translate(${-f*step}px,-50%)`;
+  figs.forEach((fg,i)=>{const d=Math.abs(i-f);fg.style.opacity=Math.max(.12,1-d*.75);fg.style.transform=`scale(${1-Math.min(.22,d*.16)})`});
+  setText(Math.round(f));
+ };
+ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+ addEventListener('resize',onScroll);onScroll();
+}
+
+/* ---- testimonials (real: 5.0, 2 Google reviews) ---- */
+const TST=[
+ {q:'★★★★★ — rated 5.0 by our first reviewers on Google.',w:'Google reviews · Dubai'},
+ {q:'“Professional care. Happy pets. Zero stress.” That is the whole idea — grooming without leaving home.',w:'Groom&Go · The van'},
+ {q:'New to us? Your first groom is 15% off. Message us on WhatsApp and we will bring the van to your door.',w:'First-groom offer · 9 AM–9 PM daily'},
+];
+if($('#tstQuote')){
+ let i=0;const show=()=>{$('#tstQuote').textContent=TST[i].q;$('#tstWho').textContent=TST[i].w;$('#tstBar').style.width=((i+1)/TST.length*100)+'%'};
+ $('#tstNext').onclick=()=>{i=(i+1)%TST.length;show()};
+ $('#tstPrev').onclick=()=>{i=(i-1+TST.length)%TST.length;show()};show();
+}
+
+/* ---- FAQ ---- */
+const FAQ=[
+ ['Where do you groom?','At your doorstep, anywhere in Dubai. Our van is fully equipped — tub, table and dryer — so your pet never leaves home.'],
+ ['What are your hours?','9 AM to 9 PM, every day. Message us on WhatsApp at +971 55 245 0910 to pick a time.'],
+ ['Which pets do you take?','Dogs of every size, cats, birds and rabbits. Grooming is not recommended for kittens six months old or younger.'],
+ ['Are prices final?','Every price on this site includes VAT. Payment is in-person or online, whichever suits you.'],
+ ['How long does a groom take?','Most grooms run 45 to 95 minutes depending on size and service — a large dog full groom is the longest.'],
+ ['Is there a first-visit offer?','Yes — 15% off your first groom. Mention it when you book on WhatsApp.'],
+];
+if($('#faq'))$('#faq').innerHTML=FAQ.map(([q,a],i)=>`
+ <div class="faq-item"><button class="faq-q"><span class="n">0${i+1}</span><span>${q}</span><span class="plus">+</span></button>
+ <div class="faq-a"><p>${a}</p></div></div>`).join(''),
+ $$('.faq-item').forEach(it=>it.querySelector('.faq-q').onclick=()=>{
+  const open=it.classList.contains('open');
+  $$('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=0});
+  if(!open){it.classList.add('open');const a=it.querySelector('.faq-a');a.style.maxHeight=a.scrollHeight+'px'}
+ });
+
+/* ---- services: breed wheel ---- */
+const PRICES={Small:{full:250,basic:185},Medium:{full:270,basic:215},Large:{full:350,basic:249}};
+const BREEDS=[['Afghan Hound','Silky','Large'],['American Akita','Double','Large'],['Australian Shepherd','Double','Medium'],['Beagle','Short','Medium'],['Bernese Mountain Dog','Double','Large'],['Bichon Frisé','Curly','Small'],['Border Collie','Double','Medium'],['Border Terrier','Wire','Small'],['Cavalier King Charles','Silky','Small'],['Chihuahua','Short','Small'],['Cocker Spaniel','Silky','Medium'],['Corgi','Double','Medium'],['Dachshund','Short','Small'],['Dalmatian','Short','Large'],['Doodle','Curly','Medium'],['English Bulldog','Short','Medium'],['French Bulldog','Short','Medium'],['German Shepherd','Double','Large'],['Golden Retriever','Double','Large'],['Great Dane','Short','Large'],['Husky','Double','Large'],['Japanese Akita','Double','Large'],['Labrador','Short','Large'],['Maltese','Silky','Small'],['Newfoundland','Double','Large'],['Pomeranian','Double','Small'],['Poodle','Curly','Medium'],['Pug','Short','Small'],['Schnauzer','Wire','Medium'],['Shih Tzu','Silky','Small'],['Yorkshire Terrier','Silky','Small'],['Mixed breed','—','Medium']];
+const wheel=$('#wheel');
+if(wheel){
+ const STEP=13;
+ wheel.innerHTML=BREEDS.map((b,i)=>`<button data-i="${i}">${b[0]}</button>`).join('');
+ const btns=[...wheel.children];let cur=-1;
+ const spec=i=>{if(i===cur)return;cur=i;const[name,coat,size]=BREEDS[i],pr=PRICES[size];
+  btns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  $('#wheelSpec').innerHTML=`
+   <div class="spec"><span class="k">${String(i+1).padStart(2,'0')} / ${BREEDS.length}</span><span>${name}</span><span></span></div>
+   <div class="spec"><span class="k">Coat</span><span>${coat}</span><span></span></div>
+   <div class="spec"><span class="k">Size</span><span>${size} dog</span><span></span></div>
+   <div class="spec"><span class="k">Needs</span><span>Full Grooming<small>Basic Grooming</small></span>
+   <span class="price">AED ${pr.full}<small style="color:var(--yel)">AED ${pr.basic}</small></span></div>
+   <p style="margin-top:18px"><a class="svc-view" href="${WA}" target="_blank" rel="noopener">Book this groom →</a></p>`;};
+ const place=f=>btns.forEach((b,i)=>{const a=(i-f)*STEP;
+  b.style.transform=`rotate(${a}deg) translateY(-50%)`;b.style.opacity=Math.max(.08,1-Math.abs(i-f)*.22)});
+ const pinEl=$('#wheelPin');
+ const onScroll=()=>{const r=pinEl.getBoundingClientRect(),total=pinEl.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total)),f=p*(BREEDS.length-1);place(f);spec(Math.round(f))};
+ btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i,total=pinEl.offsetHeight-innerHeight;
+  scrollTo({top:pinEl.offsetTop+total*i/(BREEDS.length-1),behavior:'smooth'})});
+ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+ addEventListener('resize',onScroll);onScroll();
+}
+
+/* ---- services: size cards + price panel (all 18 services) ---- */
+const SIZES=[
+ {n:'Cat',sub:'All breeds',img:'assets/s03.webp',items:[
+  ['Shower & Blowdry',150,'60 mins · Wash, blow-dry, brushing, perfume'],
+  ['Haircut / Shave',150,'60 mins · Cut or shave, brushing, perfume'],
+  ['Basic Grooming',180,'45 mins · Wash, nails, ears, eyes, brushing, perfume'],
+  ['Full Grooming',230,'60 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
+ {n:'Small Dog',sub:'Up to ~10 kg',img:'assets/s07.jpg',items:[
+  ['Shower & Blowdry',150,'60 mins · Wash, blow-dry, brushing, perfume'],
+  ['Haircut / Shave',150,'60 mins · Cut or shave, brushing, perfume'],
+  ['Basic Grooming',185,'60 mins · Wash, nails, ears, eyes, brushing, perfume'],
+  ['Full Grooming',250,'75 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
+ {n:'Medium Dog',sub:'~10–25 kg',img:'assets/s10.jpg',items:[
+  ['Shower & Blowdry',170,'60 mins · Wash, blow-dry, brushing, perfume'],
+  ['Haircut / Shave',170,'60 mins · Cut or shave, brushing, perfume'],
+  ['Basic Grooming',215,'75 mins · Wash, nails, ears, eyes, brushing, perfume'],
+  ['Full Grooming',270,'75 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
+ {n:'Large Dog',sub:'25 kg and up',img:'assets/s12.jpg',items:[
+  ['Shower & Blowdry',190,'75 mins · Wash, blow-dry, brushing, perfume'],
+  ['Haircut / Shave',190,'75 mins · Cut or shave, brushing, perfume'],
+  ['Basic Grooming',249,'90 mins · Wash, nails, ears, eyes, brushing, perfume'],
+  ['Full Grooming',350,'95 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
+];
+if($('#sizeGrid')){
+ $('#sizeGrid').innerHTML=SIZES.map((s,i)=>`
+  <button class="size-card" data-i="${i}"><img src="${s.img}" alt="${s.n} grooming">
+  <span class="cap"><h3>${s.n}</h3><p>${s.sub}</p><span>Prices →</span></span></button>`).join('');
+ const panel=$('#panel'),scrim=$('#scrim');
+ const close=()=>{panel.classList.remove('open');scrim.classList.remove('on');panel.setAttribute('aria-hidden','true')};
+ $$('.size-card').forEach(c=>c.onclick=()=>{const s=SIZES[+c.dataset.i];
+  $('#panelBody').innerHTML=`<p class="eyebrow">Mobile grooming · Dubai</p><h3>${s.n}</h3>
+   <p class="from">${s.sub} · all prices include VAT</p>`+
+   s.items.map(([n,p,d])=>`<div class="item"><h4>${n}</h4><span class="p">AED ${p}</span><p>${d}</p></div>`).join('')+
+   `<a class="btn" href="${WA}" target="_blank" rel="noopener">Book on WhatsApp</a>`;
+  panel.classList.add('open');scrim.classList.add('on');panel.setAttribute('aria-hidden','false')});
+ $('#panelClose').onclick=close;scrim.onclick=close;
+ addEventListener('keydown',e=>e.key==='Escape'&&close());
+}
+
+/* ---- good to know ---- */
+const KNOW=[
+ ['Prices include VAT','The price you see is the price you pay — every service, every size.'],
+ ['Kittens','Grooming is not recommended for kittens six months old or younger. We will happily book them in when they are ready.'],
+ ['Payment','In-person or online, whichever suits you. First groom? 15% off — mention it on WhatsApp.'],
+ ['Booking','Message +971 55 245 0910 with your pet, your area in Dubai and a time between 9 AM and 9 PM. We bring the van to you.'],
+];
+if($('#know'))$('#know').innerHTML=KNOW.map(([n,d])=>`
+ <div class="row"><span>→</span><h3>${n}</h3><p>${d}</p><span></span></div>`).join('');
