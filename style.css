@@ -445,3 +445,12 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .car-nav button:hover{background:var(--yel);color:var(--ink)}
 @media(max-width:900px){.car-card{flex-basis:240px;height:390px}.car-face.front img{height:210px}}
 @media(max-width:900px){.car{padding-left:calc(50% - 120px)}}
+
+/* circular gallery */
+.car-wrap{height:560px;position:relative}
+.car{position:absolute;inset:0;padding:0;transform:none!important;perspective:none}
+.car-card{position:absolute;left:50%;top:40px;margin-left:-150px;flex:none}
+.car-nav{position:absolute;left:0;right:0;bottom:0;margin:0}
+@media(max-width:900px){.car-wrap{height:500px}.car-card{margin-left:-120px}}
+.car-card{width:300px}
+@media(max-width:900px){.car-card{width:240px}}
