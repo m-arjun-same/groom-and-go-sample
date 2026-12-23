@@ -83,7 +83,16 @@ function summary(){
  ];
  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  el('sumRows').innerHTML=rows.map(([k,v])=>`<div class="sum-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
- el('sumAmt').textContent=s?`AED ${s[1]}`:'—';
+ const total=s?Math.round(s[1]*.85):null;
+ el('sumAmt').textContent=s?`AED ${total}`:'—';
+ const bill=el('bill');
+ if(bill){bill.innerHTML=s?`<h3>Final bill</h3>
+  <div class="bill-row"><span>${esc(s[0])}<small>${esc(p.n)}${petName?' · '+esc(petName):''}${breed?' ('+esc(breed)+')':''}</small></span><span class="v">AED ${s[1]}</span></div>
+  ${state.addons.size?`<div class="bill-row"><span>Add-ons<small>${esc([...state.addons].join(', '))}</small></span><span class="v">Confirmed on WhatsApp</span></div>`:''}
+  <div class="bill-row"><span>First groom offer<small>15% off</small></span><span class="v">− AED ${s[1]-total}</span></div>
+  <div class="bill-row"><span>When &amp; where<small>${state.dateObj?esc(fmt(state.dateObj))+(state.time?' · '+esc(state.time):''):'Pick date &amp; time'}${el('area').value?' · '+esc(el('area').value):''}</small></span><span class="v">VAT included</span></div>
+  <div class="bill-total"><span>Total to pay</span><span class="amt">AED ${total}</span></div>`
+ :'<h3>Final bill</h3><p class="empty">Pick your pet and groom above — your full bill appears here before you send.</p>';}
 }
 el('petChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
  state.pet=+b.dataset.i;state.svc=null;

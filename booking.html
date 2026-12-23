@@ -75,6 +75,14 @@
 .cal-grid button.today{border-color:var(--ink);font-weight:700}
 .cal-grid button.on{background:var(--yel);border-color:var(--ink);font-weight:700;font-style:italic}
 .cal-grid .blank{aspect-ratio:1}
+.bill{background:#141414;color:#fff6e8;border-radius:18px;padding:26px}
+.bill h3{margin:0 0 18px;font-size:24px;font-weight:400}
+.bill-row{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px dashed rgba(255,246,232,.25);font-size:16px}
+.bill-row small{display:block;color:rgba(255,246,232,.6);margin-top:3px}
+.bill-row .v{text-align:right;white-space:nowrap}
+.bill-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:18px;border-top:2px solid #fff000}
+.bill-total .amt{font-size:36px;font-style:italic;font-weight:700;color:#fff000}
+.bill .empty{color:rgba(255,246,232,.65)}
 </style>
 </head>
 <body>
@@ -122,6 +130,11 @@
       <div class="field"><label for="address">Building / villa</label><input id="address" placeholder="Building, street"></div>
       <div class="field full"><label for="notes">Notes</label><input id="notes" placeholder="Parking, gate code…"></div>
     </div>
+  </section>
+</div>
+  <section class="blk" id="stepBill"><h2><span>5</span>Your final bill</h2>
+    <div class="bill" id="bill"></div>
+    <p class="hint" style="margin-top:12px">Check everything above, then send. Nothing is charged now — you pay after the groom.</p>
   </section>
 </div>
 </main>
