@@ -46,6 +46,29 @@ if(pin){
  addEventListener('resize',onScroll);onScroll();
 }
 
+
+/* ---- arc treatments (second section) ---- */
+const ARC=[
+ ['Full Grooming','(cut, wash, nails, ears, teeth & perfume)','✂','From <b>AED 230</b> · VAT included','assets/size-large.webp'],
+ ['Basic Grooming','(wash, nails, ears, eyes & brushing)','♨','From <b>AED 180</b> · VAT included','assets/size-medium.webp'],
+ ['Shower & Blowdry','(for clean skin & healthy coat)','◍','From <b>AED 150</b> · VAT included','assets/size-small.webp'],
+ ['Haircut / Shave','(the shape, finished by hand)','✄','From <b>AED 150</b> · VAT included','assets/hero3.webp'],
+ ['Cat Grooming','(gentle, cat-safe handling)','♡','<b>AED 150–230</b> · VAT included','assets/size-cat.webp'],
+ ['Bird & Rabbit','(small pets, same care)','✿','<b>AED 150</b> · VAT included','assets/s12.jpg'],
+];
+if($('#arcNodes')){
+ const pos=[[8,72],[20,34],[38,12],[62,12],[80,34],[92,72]];
+ $('#arcNodes').innerHTML=ARC.map((a,i)=>
+  `<button class="arc-node" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">
+   <span class="ic">${a[2]}</span><p>${a[0]}</p></button>`).join('');
+ const setArc=i=>{const a=ARC[i];
+  $('#arcTitle').textContent=a[0];$('#arcSub').textContent=a[1];
+  $('#arcPrice').innerHTML=a[3];$('#arcPet').src=a[4];
+  document.querySelectorAll('.arc-node').forEach((n,j)=>n.classList.toggle('on',j===i));};
+ document.querySelectorAll('.arc-node').forEach(n=>n.onclick=()=>setArc(+n.dataset.i));
+ setArc(0);
+}
+
 /* ---- testimonials (real: 5.0, 2 Google reviews) ---- */
 const TST=[
  {q:'★★★★★ — rated 5.0 by our first reviewers on Google.',w:'Google reviews · Dubai'},

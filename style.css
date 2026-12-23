@@ -280,3 +280,33 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .tst-stats b{display:block;font-size:40px;font-weight:300}
 .tst-stats span{color:rgba(255,246,232,.65);font-size:13.5px}
 @media(max-width:900px){.tst-score{border-left:0;padding-left:0}.tst-big{font-size:130px}}
+
+.arc-sec{background:#f7f3ea;color:var(--ink);text-align:center;padding:110px 40px 0;overflow:hidden}
+.arc-title{font-size:88px;font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:14px}
+.arc-sub{font-size:30px;margin-top:8px}
+.arc-wrap{position:relative;max-width:1060px;height:560px;margin:30px auto 0}
+.arc-line{position:absolute;inset:0;width:100%;height:100%}
+.arc-pet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:440px;height:500px;object-fit:cover;object-position:top}
+.arc-node{position:absolute;transform:translate(-50%,-50%);text-align:center;width:150px;z-index:2}
+.arc-node .ic{width:76px;height:76px;border:1.5px solid var(--ink);border-radius:50%;background:#f7f3ea;display:grid;place-items:center;font-size:30px;margin:0 auto;transition:.25s}
+.arc-node p{font-size:15.5px;line-height:1.25;margin-top:10px;background:rgba(247,243,234,.92);padding:2px 6px;display:inline-block}
+.arc-node.on .ic{background:var(--yel);transform:scale(1.14)}
+.arc-node.on p{font-weight:700;font-style:italic}
+.arc-price{font-size:22px;margin:26px 0 18px}
+.arc-price b{font-style:italic}
+.dark-btn{background:var(--ink);color:var(--cream)}
+.arc-strip{display:grid;grid-template-columns:repeat(4,1fr);max-width:1060px;margin:54px auto 0;border-top:1px solid var(--line)}
+.arc-strip div{padding:24px 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-left:1px solid var(--line)}
+.arc-strip div:first-child{border-left:0}
+.arc-strip span{display:block;font-size:26px;margin-bottom:8px}
+@media(max-width:900px){
+ .arc-sec{padding:80px 14px 0}
+ .arc-title{font-size:46px}.arc-sub{font-size:19px}
+ .arc-wrap{height:430px}
+ .arc-pet{width:62vw;height:360px}
+ .arc-node{width:86px}
+ .arc-node .ic{width:50px;height:50px;font-size:20px}
+ .arc-node p{font-size:11.5px;margin-top:6px}
+ .arc-strip{grid-template-columns:repeat(2,1fr)}
+ .arc-strip div{border-top:1px solid var(--line);font-size:11px}
+}
