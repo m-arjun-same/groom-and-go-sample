@@ -16,7 +16,7 @@ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('flipped'));
 /* ---- landing: pinned services ---- */
 const SERVICES=[
  {n:'Full Grooming',img:'assets/s09.webp',alt:'Poodle being scissor-finished',d:'Haircut or shave, wash and blow-dry, nails, ears, eyes, teeth and perfume. The complete reset, at your door.',p:'From AED 230'},
- {n:'Basic Grooming',img:'assets/s10.jpg',alt:'Dog enjoying a shower in the van',d:'Wash and blow-dry, nail clipping and filing, ear and eye cleaning, brushing and perfume.',p:'From AED 180'},
+ {n:'Basic Grooming',img:'assets/size-medium.webp',alt:'Dog enjoying a shower in the van',d:'Wash and blow-dry, nail clipping and filing, ear and eye cleaning, brushing and perfume.',p:'From AED 180'},
  {n:'Shower & Blowdry',img:'assets/s08.jpg',alt:'Spaniel covered in shampoo foam',d:'A deep wash, a proper blow-dry, a brush-out and a spritz of perfume. For the weeks between cuts.',p:'From AED 150'},
  {n:'Haircut & Shave',img:'assets/s05.jpg',alt:'Small dog getting a scissor cut',d:'Cut or shave to your brief, brushed out and finished with perfume. No shower, all shape.',p:'From AED 150'},
  {n:'Cat Grooming',img:'assets/s03.webp',alt:'White cat calm on the grooming table',d:'Gentle, dog-free and unhurried. Shower, cut, basic or full — priced AED 150 to 230.',p:'AED 150–230'},
@@ -35,7 +35,7 @@ if(pin){
   const r=pin.getBoundingClientRect(),total=pin.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/total)),f=p*(SERVICES.length-1);
   const figs=[...rail.children],step=figs[0].offsetWidth+innerWidth*.09;
-  rail.style.transform=`translate(${-f*step}px,-50%)`;
+  rail.style.transform=`translateX(${-f*step}px)`;
   figs.forEach((fg,i)=>{const d=Math.abs(i-f);fg.style.opacity=Math.max(.12,1-d*.75);fg.style.transform=`scale(${1-Math.min(.22,d*.16)})`});
   setText(Math.round(f));
  };
@@ -89,7 +89,7 @@ if(wheel){
    <div class="spec"><span class="k">Size</span><span>${size} dog</span><span></span></div>
    <div class="spec"><span class="k">Needs</span><span>Full Grooming<small>Basic Grooming</small></span>
    <span class="price">AED ${pr.full}<small style="color:var(--yel)">AED ${pr.basic}</small></span></div>
-   <p style="margin-top:18px"><a class="svc-view" href="${WA}" target="_blank" rel="noopener">Book this groom →</a></p>`;};
+   <p style="margin-top:18px"><a class="svc-view" href="booking.html">Book this groom →</a></p>`;};
  const place=f=>btns.forEach((b,i)=>{const a=(i-f)*STEP;
   b.style.transform=`rotate(${a}deg) translateY(-50%)`;b.style.opacity=Math.max(.08,1-Math.abs(i-f)*.22)});
  const pinEl=$('#wheelPin');
@@ -103,22 +103,22 @@ if(wheel){
 
 /* ---- services: size cards + price panel (all 18 services) ---- */
 const SIZES=[
- {n:'Cat',sub:'All breeds',img:'assets/s03.webp',items:[
+ {n:'Cat',sub:'All breeds',br:'Persian, Ragdoll, British Shorthair & more',img:'assets/size-cat.webp',items:[
   ['Shower & Blowdry',150,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',150,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',180,'45 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',230,'60 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Small Dog',sub:'Up to ~10 kg',img:'assets/s07.jpg',items:[
+ {n:'Small',sub:'Up to ~10 kg',br:'Chihuahua, Maltese, Shih Tzu, Yorkie',img:'assets/size-small.webp',items:[
   ['Shower & Blowdry',150,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',150,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',185,'60 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',250,'75 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Medium Dog',sub:'~10–25 kg',img:'assets/s10.jpg',items:[
+ {n:'Medium',sub:'~10–25 kg',br:'Cocker Spaniel, Schnauzer, Beagle, Poodle',img:'assets/size-medium.webp',items:[
   ['Shower & Blowdry',170,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',170,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',215,'75 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',270,'75 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Large Dog',sub:'25 kg and up',img:'assets/s12.jpg',items:[
+ {n:'Large',sub:'25 kg and up',br:'Golden Retriever, Husky, Labrador, Akita',img:'assets/size-large.webp',items:[
   ['Shower & Blowdry',190,'75 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',190,'75 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',249,'90 mins · Wash, nails, ears, eyes, brushing, perfume'],
@@ -127,14 +127,14 @@ const SIZES=[
 if($('#sizeGrid')){
  $('#sizeGrid').innerHTML=SIZES.map((s,i)=>`
   <button class="size-card" data-i="${i}"><img src="${s.img}" alt="${s.n} grooming">
-  <span class="cap"><h3>${s.n}</h3><p>${s.sub}</p><span>Prices →</span></span></button>`).join('');
+  <span class="cap"><h3>${s.n}</h3><p>${s.sub}</p><p class="br">${s.br}</p><span>Prices →</span></span></button>`).join('');
  const panel=$('#panel'),scrim=$('#scrim');
  const close=()=>{panel.classList.remove('open');scrim.classList.remove('on');panel.setAttribute('aria-hidden','true')};
  $$('.size-card').forEach(c=>c.onclick=()=>{const s=SIZES[+c.dataset.i];
   $('#panelBody').innerHTML=`<p class="eyebrow">Mobile grooming · Dubai</p><h3>${s.n}</h3>
-   <p class="from">${s.sub} · all prices include VAT</p>`+
+   <p class="from">${s.sub} · all prices include VAT</p><img class="pimg" src="${s.img}" alt="${s.n} grooming">`+
    s.items.map(([n,p,d])=>`<div class="item"><h4>${n}</h4><span class="p">AED ${p}</span><p>${d}</p></div>`).join('')+
-   `<a class="btn" href="${WA}" target="_blank" rel="noopener">Book on WhatsApp</a>`;
+   `<a class="btn" href="booking.html">Book this groom</a>`;
   panel.classList.add('open');scrim.classList.add('on');panel.setAttribute('aria-hidden','false')});
  $('#panelClose').onclick=close;scrim.onclick=close;
  addEventListener('keydown',e=>e.key==='Escape'&&close());
@@ -147,5 +147,10 @@ const KNOW=[
  ['Payment','In-person or online, whichever suits you. First groom? 15% off — mention it on WhatsApp.'],
  ['Booking','Message +971 55 245 0910 with your pet, your area in Dubai and a time between 9 AM and 9 PM. We bring the van to you.'],
 ];
-if($('#know'))$('#know').innerHTML=KNOW.map(([n,d])=>`
- <div class="row"><span>→</span><h3>${n}</h3><p>${d}</p><span></span></div>`).join('');
+if($('#know')){$('#know').innerHTML=KNOW.map(([n,d])=>`
+ <div class="know-item"><button class="know-q"><span>${n}</span><span>→</span></button>
+ <div class="know-a"><p>${d}</p></div></div>`).join('');
+ $$('.know-item').forEach(it=>it.querySelector('.know-q').onclick=()=>{
+  const open=it.classList.contains('open');
+  $$('.know-item').forEach(x=>{x.classList.remove('open');x.querySelector('.know-a').style.maxHeight=0});
+  if(!open){it.classList.add('open');const a=it.querySelector('.know-a');a.style.maxHeight=a.scrollHeight+'px'}})}
