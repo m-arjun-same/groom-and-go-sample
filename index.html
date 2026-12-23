@@ -72,16 +72,7 @@
   <p class="eyebrow reveal">Included &amp; add-ons</p>
   <div class="addons-head"><h2 class="big reveal">A little extra,<br>while they&rsquo;re here.</h2>
   <p class="reveal">The finishing touches are already inside our Basic and Full grooms. Fifteen more add-ons live in the booking — just mention them when you message us.</p></div>
-  <div class="rows">
-    <p class="row-group">Care</p>
-    <div class="row"><span>→</span><h3>Teeth Brushing</h3><p>Gentle brush, fresher breath.</p><span class="inc">In Full Groom</span></div>
-    <div class="row"><span>→</span><h3>Ear &amp; Eye Cleaning</h3><p>Cleaned and checked, every visit.</p><span class="inc">Basic &amp; Full</span></div>
-    <div class="row"><span>→</span><h3>Nails &amp; Paw Care</h3><p>Clipping and filing, paws included.</p><span class="inc">Basic &amp; Full</span></div>
-    <p class="row-group">Coat</p>
-    <div class="row"><span>→</span><h3>Perfume Finish</h3><p>The final spritz before the door opens.</p><span class="inc">Every groom</span></div>
-    <div class="row"><span>→</span><h3>Anal Glands Expressing</h3><p>Done gently, as part of the full service.</p><span class="inc">In Full Groom</span></div>
-    <div class="row"><span>→</span><h3>15 Booking Add-ons</h3><p>Pick them when you book, or ask on WhatsApp.</p><span class="inc">Add-on</span></div>
-  </div>
+  <div class="circ-pin" id="circPin"><div class="circ-stage"><div class="circ-ring" id="circRing"><article class="circ-card"><img src="assets/extra-teeth.webp" alt=""><h3>Teeth Brushing</h3><p>Gentle brush, fresher breath.</p><span>In Full Groom</span></article><article class="circ-card"><img src="assets/extra-ear.webp" alt=""><h3>Ear &amp; Eye Cleaning</h3><p>Cleaned and checked, every visit.</p><span>Basic &amp; Full</span></article><article class="circ-card"><img src="assets/extra-nails.webp" alt=""><h3>Nails &amp; Paw Care</h3><p>Clipping and filing, paws included.</p><span>Basic &amp; Full</span></article><article class="circ-card"><img src="assets/extra-perfume.webp" alt=""><h3>Perfume Finish</h3><p>The final spritz before the door opens.</p><span>Every groom</span></article><article class="circ-card"><img src="assets/svc-full.webp" alt=""><h3>Anal Glands Expressing</h3><p>Done gently, as part of the full service.</p><span>In Full Groom</span></article><article class="circ-card"><img src="assets/svc-shower.webp" alt=""><h3>15 Booking Add-ons</h3><p>Pick them when you book, or ask on WhatsApp.</p><span>Add-on</span></article></div><p class="circ-hint">Scroll — the extras come around.</p></div></div>
 </section>
 
 <section class="dark" style="padding-top:20px">
@@ -119,4 +110,14 @@
   <div class="giant">groom&amp;go</div>
 </footer>
 <script src="app.js"></script>
+<script>
+(()=>{const pin=document.getElementById('circPin'),cards=[...document.querySelectorAll('.circ-card')];if(!pin)return;
+function render(){const r=pin.getBoundingClientRect(),total=pin.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-r.top/total));
+const rot=(pr-.5)*140,R=Math.min(innerWidth*.62,760);
+cards.forEach((c,i)=>{const a=(i-(cards.length-1)/2)*28+rot,rad=a*Math.PI/180;
+const x=Math.sin(rad)*R,y=(1-Math.cos(rad))*R*.55,center=Math.max(0,1-Math.abs(a)/28);
+c.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${a*.55}deg) scale(${.82+center*.28})`;
+c.style.opacity=.35+center*.65;c.style.zIndex=Math.round(center*10);});}
+addEventListener('scroll',render,{passive:true});addEventListener('resize',render);render();})();
+</script>
 </body></html>

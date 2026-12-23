@@ -233,3 +233,14 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .know-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
 .know-a p{padding:0 12px 24px;color:rgba(255,246,232,.78);max-width:640px}
 @media(max-width:900px){.know-item{margin-left:0}.know-q{font-size:24px}}
+/* circular gallery — add-ons */
+.circ-pin{height:340vh;position:relative}
+.circ-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.circ-ring{position:absolute;inset:0}
+.circ-card{position:absolute;left:50%;top:46%;width:min(330px,72vw);background:#1d1d1d;border:1px solid rgba(255,246,232,.16);border-radius:22px;padding:16px;color:#fff6e8;will-change:transform}
+.circ-card img{width:100%;height:300px;object-fit:cover;border-radius:14px;display:block;background:#000}
+.circ-card h3{font-size:28px;font-weight:400;margin:16px 4px 6px}
+.circ-card p{margin:0 4px 14px;color:rgba(255,246,232,.75);font-size:16px}
+.circ-card span{display:inline-block;margin:0 4px 6px;color:#141414;background:#fff000;border-radius:999px;padding:6px 14px;font-style:italic;font-weight:700}
+.circ-hint{position:absolute;left:0;right:0;bottom:34px;text-align:center;color:rgba(255,246,232,.6);letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+@media(max-width:700px){.circ-card img{height:240px}.circ-card{top:44%}}
