@@ -1,19 +1,7 @@
-/* Reference motion system: Lenis smooth scroll + GSAP ScrollTrigger reveals,
+/* Reference motion system: GSAP ScrollTrigger reveals,
    parallax and staggered entrances. Falls back silently if CDN unavailable. */
 (function(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- if(window.Lenis){
-  const lenis=new Lenis({duration:1.15,smoothWheel:true});
-  window.__lenis=lenis;
-  if(window.gsap&&window.ScrollTrigger){
-   lenis.on('scroll',ScrollTrigger.update);
-   gsap.ticker.add(t=>lenis.raf(t*1000));
-   gsap.ticker.lagSmoothing(0);
-  }else{
-   const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};
-   requestAnimationFrame(raf);
-  }
- }
  if(!window.gsap||!window.ScrollTrigger)return;
  gsap.registerPlugin(ScrollTrigger);
  const E='power3.out';
