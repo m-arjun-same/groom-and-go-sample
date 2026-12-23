@@ -77,31 +77,44 @@ if($('#faq'))$('#faq').innerHTML=FAQ.map(([q,a],i)=>`
  });
 
 /* ---- services: breed wheel ---- */
-const PRICES={Small:{full:250,basic:185},Medium:{full:270,basic:215},Large:{full:350,basic:249}};
-const BREEDS=[['Afghan Hound','Silky','Large'],['American Akita','Double','Large'],['Australian Shepherd','Double','Medium'],['Beagle','Short','Medium'],['Bernese Mountain Dog','Double','Large'],['Bichon Frisé','Curly','Small'],['Border Collie','Double','Medium'],['Border Terrier','Wire','Small'],['Cavalier King Charles','Silky','Small'],['Chihuahua','Short','Small'],['Cocker Spaniel','Silky','Medium'],['Corgi','Double','Medium'],['Dachshund','Short','Small'],['Dalmatian','Short','Large'],['Doodle','Curly','Medium'],['English Bulldog','Short','Medium'],['French Bulldog','Short','Medium'],['German Shepherd','Double','Large'],['Golden Retriever','Double','Large'],['Great Dane','Short','Large'],['Husky','Double','Large'],['Japanese Akita','Double','Large'],['Labrador','Short','Large'],['Maltese','Silky','Small'],['Newfoundland','Double','Large'],['Pomeranian','Double','Small'],['Poodle','Curly','Medium'],['Pug','Short','Small'],['Schnauzer','Wire','Medium'],['Shih Tzu','Silky','Small'],['Yorkshire Terrier','Silky','Small'],['Mixed breed','—','Medium']];
+const TREATMENTS=[
+ ['Full Grooming','Cut, wash, nails, ears, eyes, teeth, anal glands, perfume','Cats & dogs, all sizes','AED 230–350'],
+ ['Basic Grooming','Wash, nails, ears, eyes, brushing, perfume','Cats & dogs, all sizes','AED 180–249'],
+ ['Shower & Blowdry','Wash, blow-dry, brushing, perfume','Cats & dogs, all sizes','AED 150–190'],
+ ['Haircut / Shave','Cut or shave, brushing, perfume','Cats & dogs, all sizes','AED 150–190'],
+ ['Cat Grooming','Shower, haircut, basic or full — cat-safe handling','All cat breeds','AED 150–230'],
+ ['Bird Grooming','Feather trim, gentle wash & dry, beak filing, nails','Birds','AED 150'],
+ ['Rabbit Grooming','Gentle wash, brushing, ears, eyes, nails, perfume','Rabbits','AED 150'],
+ ['Teeth Brushing','Gentle brush, fresher breath','Included in Full Grooming','Included'],
+ ['Ear & Eye Cleaning','Cleaned and checked, every visit','Included in Basic & Full','Included'],
+ ['Nails & Paw Care','Clipping and filing, paws included','Included in Basic & Full','Included'],
+ ['Perfume Finish','The final spritz before the door opens','Every groom','Included'],
+ ['Anal Glands Expressing','Done gently, as part of the full service','Included in Full Grooming','Included'],
+ ['15 Booking Add-ons','Extra care options when you book','All pets','Ask on WhatsApp'],
+];
 const wheel=$('#wheel');
 if(wheel){
  const STEP=13;
- wheel.innerHTML=BREEDS.map((b,i)=>`<button data-i="${i}">${b[0]}</button>`).join('');
+ wheel.innerHTML=TREATMENTS.map((b,i)=>`<button data-i="${i}">${b[0]}</button>`).join('');
  const btns=[...wheel.children];let cur=-1;
- const spec=i=>{if(i===cur)return;cur=i;const[name,coat,size]=BREEDS[i],pr=PRICES[size];
+ const spec=i=>{if(i===cur)return;cur=i;const[name,includes,who,price]=TREATMENTS[i];
   btns.forEach((b,j)=>b.classList.toggle('on',j===i));
   $('#wheelSpec').innerHTML=`
-   <div class="spec"><span class="k">${String(i+1).padStart(2,'0')} / ${BREEDS.length}</span><span>${name}</span><span></span></div>
-   <div class="spec"><span class="k">Coat</span><span>${coat}</span><span></span></div>
-   <div class="spec"><span class="k">Size</span><span>${size} dog</span><span></span></div>
-   <div class="spec"><span class="k">Needs</span><span>Full Grooming<small>Basic Grooming</small></span>
-   <span class="price">AED ${pr.full}<small style="color:var(--yel)">AED ${pr.basic}</small></span></div>
-   <p style="margin-top:18px"><a class="svc-view" href="booking.html">Book this groom →</a></p>`;};
+   <div class="spec"><span class="k">${String(i+1).padStart(2,'0')} / ${TREATMENTS.length}</span><span>${name}</span><span></span></div>
+   <div class="spec"><span class="k">Includes</span><span>${includes}</span><span></span></div>
+   <div class="spec"><span class="k">For</span><span>${who}</span><span></span></div>
+   <div class="spec"><span class="k">Price</span><span>${price}<small>VAT included where priced</small></span>
+   <span class="price">${price.startsWith('AED')?price.split('–')[0].replace('AED ','AED '):''}</span></div>
+   <p style="margin-top:18px"><a class="svc-view" href="booking.html">Book this treatment →</a></p>`;};
  const place=f=>btns.forEach((b,i)=>{const a=(i-f)*STEP;
   b.style.transform=`rotate(${a}deg) translateY(-50%)`;b.style.opacity=Math.max(.1,1-Math.abs(i-f)*.17)});
  const pinEl=$('#wheelPin');
  const onScroll=()=>{const r=pinEl.getBoundingClientRect(),total=pinEl.offsetHeight-innerHeight;
-  const p=Math.min(1,Math.max(0,-r.top/total)),f=p*(BREEDS.length-1);place(f);spec(Math.round(f));
+  const p=Math.min(1,Math.max(0,-r.top/total)),f=p*(TREATMENTS.length-1);place(f);spec(Math.round(f));
   if(innerWidth<900){const h=document.querySelector('.wheel-panel');const o=Math.max(0,1-p*10);
    h.querySelector('h2').style.opacity=o;h.querySelector('p').style.opacity=o}};
  btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i,total=pinEl.offsetHeight-innerHeight;
-  scrollTo({top:pinEl.offsetTop+total*i/(BREEDS.length-1),behavior:'smooth'})});
+  scrollTo({top:pinEl.offsetTop+total*i/(TREATMENTS.length-1),behavior:'smooth'})});
  addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
  addEventListener('resize',onScroll);onScroll();
 }
