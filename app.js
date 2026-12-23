@@ -233,3 +233,22 @@ if(arcWrap&&arcPet&&matchMedia('(hover:hover)').matches){
  });
  arcWrap.addEventListener('mouseleave',()=>arcPet.style.transform='');
 }
+
+/* add-ons carousel */
+const car=$('#extraCar');
+if(car){
+ const cards=[...car.children];let idx=1;
+ const layout=()=>{
+  const w=cards[0].offsetWidth+26;
+  car.style.transform=`translateX(${-idx*w}px)`;
+  cards.forEach((c,i)=>{const d=i-idx;
+   c.style.transform=`rotateY(${d*-22}deg) rotateZ(${d*2.5}deg) scale(${d===0?1:.88})`;
+   c.style.opacity=Math.abs(d)>2?.25:1;});
+ };
+ cards.forEach((c,i)=>c.onclick=()=>{
+  if(i!==idx){idx=i;layout();}
+  else c.classList.toggle('flipped');});
+ $('#carPrev').onclick=()=>{idx=Math.max(0,idx-1);layout();};
+ $('#carNext').onclick=()=>{idx=Math.min(cards.length-1,idx+1);layout();};
+ addEventListener('resize',layout);layout();
+}
