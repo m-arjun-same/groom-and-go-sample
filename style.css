@@ -110,7 +110,7 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .foot-cols li{list-style:none;margin-bottom:6px;line-height:1.3}
 .foot-cols a:hover{font-style:italic;font-weight:900}
 .foot-base{display:flex;justify-content:space-between;gap:20px;margin-top:110px;font-size:14.4px;color:var(--mut);flex-wrap:wrap}
-.giant{font-size:20.5vw;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:.9;text-align:center;transform:translateY(.13em);white-space:nowrap;margin-top:10px}
+.giant{font-size:16.5vw;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1;text-align:center;white-space:nowrap;margin-top:36px;padding-bottom:34px}
 /* SERVICES HERO — ref: h900, content y645, title 112 x40, side x1020 w380 y704 */
 .svc-hero{position:relative;height:100svh;min-height:760px;color:var(--cream);overflow:hidden;background:var(--ink)}
 .svc-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -203,7 +203,7 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
  .foot-top{grid-template-columns:1fr}
  .foot-cta{padding-top:0}
  .foot-cols{grid-template-columns:1fr 1fr;margin-top:70px}
- .giant{font-size:19vw}
+ .giant{font-size:16.5vw;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1;text-align:center;white-space:nowrap;margin-top:36px;padding-bottom:34px}
  .svc-hero{height:664px;min-height:0}
  .svc-hero-in{left:16px;right:16px;bottom:40px;grid-template-columns:1fr;gap:24px}
  .svc-hero h1{font-size:52.8px}
