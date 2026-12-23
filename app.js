@@ -54,19 +54,46 @@ const ARC=[
  ['Shower & Blowdry','(for clean skin & healthy coat)','◍','From <b>AED 150</b> · VAT included','assets/size-small.webp'],
  ['Haircut / Shave','(the shape, finished by hand)','✄','From <b>AED 150</b> · VAT included','assets/hero3.webp'],
  ['Cat Grooming','(gentle, cat-safe handling)','♡','<b>AED 150–230</b> · VAT included','assets/size-cat.webp'],
- ['Bird & Rabbit','(small pets, same care)','✿','<b>AED 150</b> · VAT included','assets/s12.jpg'],
+ ['Bird Grooming','(feather trim, beak & nails)','✿','<b>AED 150</b> · VAT included','assets/s12.jpg'],
+ ['Rabbit Grooming','(gentle wash & brushing)','❀','<b>AED 150</b> · VAT included','assets/s14.jpg'],
+ ['Teeth Brushing','(gentle brush, fresher breath)','✦','Included in <b>Full Grooming</b>','assets/s04.jpg'],
+ ['Ear & Eye Cleaning','(cleaned & checked, every visit)','◎','Included in <b>Basic & Full</b>','assets/s06.jpg'],
+ ['Nails & Paw Care','(clipping & filing, paws included)','✧','Included in <b>Basic & Full</b>','assets/s08.jpg'],
+ ['Perfume Finish','(the final spritz)','❋','Included in <b>every groom</b>','assets/size-cat.webp'],
+ ['Anal Glands','(done gently, full service)','✚','Included in <b>Full Grooming</b>','assets/s10.jpg'],
+ ['15 Add-ons','(pick them when you book)','＋','Ask on <b>WhatsApp</b>','assets/size-medium.webp'],
 ];
 if($('#arcNodes')){
- const pos=[[8,72],[20,34],[38,12],[62,12],[80,34],[92,72]];
  $('#arcNodes').innerHTML=ARC.map((a,i)=>
-  `<button class="arc-node" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">
-   <span class="ic">${a[2]}</span><p>${a[0]}</p></button>`).join('');
- const setArc=i=>{const a=ARC[i];
+  `<button class="arc-node" data-i="${i}"><span class="ic">${a[2]}</span><p>${a[0]}</p></button>`).join('');
+ const nodes=[...document.querySelectorAll('.arc-node')];
+ let cur=-1;
+ const setArc=i=>{if(i===cur)return;cur=i;const a=ARC[i];
   $('#arcTitle').textContent=a[0];$('#arcSub').textContent=a[1];
   $('#arcPrice').innerHTML=a[3];$('#arcPet').src=a[4];
-  document.querySelectorAll('.arc-node').forEach((n,j)=>n.classList.toggle('on',j===i));};
- document.querySelectorAll('.arc-node').forEach(n=>n.onclick=()=>setArc(+n.dataset.i));
- setArc(0);
+  nodes.forEach((n,j)=>n.classList.toggle('on',j===i));};
+ const STEP=17; /* degrees between treatments on the circle */
+ const place=f=>{ /* f = float index at top of arc */
+  nodes.forEach((n,i)=>{
+   const ang=(-90+(i-f)*STEP)*Math.PI/180;
+   const x=50+44*Math.cos(ang), y=96+88*Math.sin(ang);
+   n.style.left=x+'%'; n.style.top=y+'%';
+   n.style.opacity=Math.max(.15,1-Math.abs(i-f)*.22);
+   n.style.pointerEvents=Math.abs(i-f)<3.2?'auto':'none';
+  });
+  setArc(Math.max(0,Math.min(ARC.length-1,Math.round(f))));
+ };
+ const pin=$('#arcPin');
+ const onScroll=()=>{
+  const r=pin.getBoundingClientRect(),total=pin.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  place(p*(ARC.length-1));
+ };
+ nodes.forEach(n=>n.onclick=()=>{
+  const total=pin.offsetHeight-innerHeight;
+  scrollTo({top:pin.offsetTop+total*(+n.dataset.i)/(ARC.length-1),behavior:'smooth'});});
+ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+ addEventListener('resize',onScroll);onScroll();
 }
 
 /* ---- testimonials (real: 5.0, 2 Google reviews) ---- */

@@ -310,3 +310,24 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
  .arc-strip{grid-template-columns:repeat(2,1fr)}
  .arc-strip div{border-top:1px solid var(--line);font-size:11px}
 }
+
+.arc-pin{height:680vh;position:relative;background:#f7f3ea}
+.arc-sec{position:sticky;top:0;min-height:100svh;padding-top:96px}
+.arc-node{transition:none}
+.arc-node p{opacity:.55}
+.arc-node.on p{opacity:1}
+@media(max-width:900px){.arc-sec{padding-top:84px}.arc-wrap{height:380px}.arc-pet{height:320px}}
+
+.arc-sec{padding-top:82px}
+.arc-title{font-size:62px}
+.arc-sub{font-size:23px}
+.arc-wrap{height:430px;margin-top:16px}
+.arc-pet{width:360px;height:400px}
+.arc-price{margin:16px 0 12px}
+.arc-strip{margin-top:34px}
+.arc-strip div{padding:16px 10px}
+@media(max-width:900px){
+ .arc-title{font-size:40px}.arc-sub{font-size:17px}
+ .arc-wrap{height:340px}.arc-pet{width:56vw;height:290px}
+ .arc-strip div{padding:12px 6px}
+}
