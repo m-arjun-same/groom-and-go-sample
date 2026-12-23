@@ -509,3 +509,31 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .why{background:radial-gradient(ellipse 90% 70% at 50% 20%,#123a7d,#071c42 75%);border:1px solid rgba(120,190,255,.35);border-radius:18px}
 .why span{color:#19b6ff}
 .why img{border-radius:12px}
+
+/* v20 exact poster card (CARROSSEL reference) + Circular Gallery */
+.circ-pin{height:500vh;background:radial-gradient(ellipse 90% 65% at 50% 28%,#0d3470,#04122e 62%,#010613)}
+.circ-stage{padding-top:56px}
+.poster-sec-h{line-height:.95}
+.poster-sec-h span{display:block;font-family:Inter,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,#14b8ff,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wht{color:#fff}
+.circ-card{width:340px;height:500px;margin:-250px 0 0 -170px;top:58%}
+.circ-face.front.poster{background:radial-gradient(ellipse 95% 70% at 50% 32%,#123a7d,#061a3f 68%,#020a1c);border:1px solid rgba(120,190,255,.4);border-radius:22px;box-shadow:0 34px 70px rgba(0,0,0,.65)}
+.poster-bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:rgba(255,255,255,.85);font:600 11px Inter,system-ui,sans-serif;z-index:5}
+.poster-h{position:absolute;top:38px;left:0;right:0;text-align:center;z-index:4;line-height:.92}
+.poster-h span{display:block;font-family:Inter,system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;font-size:52px}
+.poster-micro{position:absolute;top:142px;left:18px;right:18px;z-index:4;color:rgba(255,255,255,.75);font:400 8.5px/1.5 Inter,system-ui,sans-serif;text-align:justify}
+.poster-phone{position:absolute;right:8px;top:170px;width:150px;height:280px;background:linear-gradient(160deg,#1b2a4a,#050b1c);border:1px solid rgba(140,200,255,.35);border-radius:18px;transform:rotate(7deg);z-index:1}
+.poster-phone:before{content:"";position:absolute;inset:14px;border-radius:12px;background:radial-gradient(circle at 70% 20%,rgba(20,184,255,.35),transparent 55%)}
+.poster-pet{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);height:330px;width:auto;max-width:96%;object-fit:contain;z-index:3;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
+.poster-pet.blend{mix-blend-mode:screen}
+.poster-mini{position:absolute;left:8px;top:262px;z-index:6;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.94);color:#111;border-radius:14px;padding:8px 12px 8px 8px;box-shadow:0 14px 30px rgba(0,0,0,.45);max-width:62%}
+.poster-mini .circ-ava{flex-basis:32px;height:32px}
+.poster-mini b{display:block;font:700 12px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster-mini small{color:#555;font-size:10px}
+.circ-pill{z-index:6;left:14px;right:14px;bottom:14px}
+.circ-pill>div{flex:1;min-width:0}
+.circ-pill>small{color:#777;font-size:10px;white-space:nowrap}
+.circ-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+@media(max-width:900px){.circ-card{width:272px;height:440px;margin:-220px 0 0 -136px;top:60%}.poster-h span{font-size:42px}.poster-micro{top:126px}.poster-pet{height:292px}.poster-phone{top:150px;height:240px;width:124px}.poster-mini{top:232px}.circ-stage{padding-top:44px}}
+@media(max-width:900px){.circ-stage{padding-top:86px}.poster-sec-h{font-size:34px!important}.circ-card{top:62%}}
