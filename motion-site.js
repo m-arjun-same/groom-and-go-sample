@@ -6,7 +6,7 @@ if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});
 if(!window.gsap)return;gsap.registerPlugin(ScrollTrigger);
 if(lenis)lenis.on('scroll',ScrollTrigger.update);
 /* reveal: headings, cards, rows rise in */
-gsap.utils.toArray('h1,h2.big,.addons-head h2,.nf-card,.size-card,.groom-grid article,.know-item,.faq-q,.blk,.bill').forEach(el=>{
+gsap.utils.toArray('h1,h2.big,.addons-head h2,.size-card,.groom-grid article,.know-item,.faq-q,.blk,.bill').forEach(el=>{
  gsap.fromTo(el,{y:46,opacity:0},{y:0,opacity:1,duration:.95,ease:'power3.out',
   scrollTrigger:{trigger:el,start:'top 88%',once:true}});});
 /* images gentle scale-in */
