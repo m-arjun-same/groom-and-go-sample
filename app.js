@@ -16,8 +16,8 @@ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('flipped'));
 /* ---- landing: pinned services ---- */
 const SERVICES=[
  {n:'Full Grooming',img:'assets/s09.webp',alt:'Poodle being scissor-finished',d:'Haircut or shave, wash and blow-dry, nails, ears, eyes, teeth and perfume. The complete reset, at your door.',p:'From AED 230'},
- {n:'Basic Grooming',img:'assets/size-medium.webp',alt:'Dog enjoying a shower in the van',d:'Wash and blow-dry, nail clipping and filing, ear and eye cleaning, brushing and perfume.',p:'From AED 180'},
- {n:'Shower & Blowdry',img:'assets/s08.jpg',alt:'Spaniel covered in shampoo foam',d:'A deep wash, a proper blow-dry, a brush-out and a spritz of perfume. For the weeks between cuts.',p:'From AED 150'},
+ {n:'Basic Grooming',img:'assets/arc-yorkie.webp',alt:'Dog enjoying a shower in the van',d:'Wash and blow-dry, nail clipping and filing, ear and eye cleaning, brushing and perfume.',p:'From AED 180'},
+ {n:'Shower & Blowdry',img:'assets/arc-yorkie.webp',alt:'Spaniel covered in shampoo foam',d:'A deep wash, a proper blow-dry, a brush-out and a spritz of perfume. For the weeks between cuts.',p:'From AED 150'},
  {n:'Haircut & Shave',img:'assets/s05.jpg',alt:'Small dog getting a scissor cut',d:'Cut or shave to your brief, brushed out and finished with perfume. No shower, all shape.',p:'From AED 150'},
  {n:'Cat Grooming',img:'assets/s03.webp',alt:'White cat calm on the grooming table',d:'Gentle, dog-free and unhurried. Shower, cut, basic or full — priced AED 150 to 230.',p:'AED 150–230'},
  {n:'Bird & Rabbit',img:'assets/s16.jpg',alt:'Red parrot portrait',d:'Feather trim, beak and nails for birds; a gentle wash, brush and nail care for rabbits.',p:'AED 150'},
@@ -49,19 +49,19 @@ if(pin){
 
 /* ---- arc treatments (second section) ---- */
 const ARC=[
- ['Full Grooming','(cut, wash, nails, ears, teeth & perfume)','✂','From <b>AED 230</b> · VAT included','assets/size-large.webp'],
- ['Basic Grooming','(wash, nails, ears, eyes & brushing)','♨','From <b>AED 180</b> · VAT included','assets/size-medium.webp'],
- ['Shower & Blowdry','(for clean skin & healthy coat)','◍','From <b>AED 150</b> · VAT included','assets/size-small.webp'],
- ['Haircut / Shave','(the shape, finished by hand)','✄','From <b>AED 150</b> · VAT included','assets/hero3.webp'],
- ['Cat Grooming','(gentle, cat-safe handling)','♡','<b>AED 150–230</b> · VAT included','assets/size-cat.webp'],
- ['Bird Grooming','(feather trim, beak & nails)','✿','<b>AED 150</b> · VAT included','assets/s12.jpg'],
- ['Rabbit Grooming','(gentle wash & brushing)','❀','<b>AED 150</b> · VAT included','assets/s14.jpg'],
- ['Teeth Brushing','(gentle brush, fresher breath)','✦','Included in <b>Full Grooming</b>','assets/s04.jpg'],
- ['Ear & Eye Cleaning','(cleaned & checked, every visit)','◎','Included in <b>Basic & Full</b>','assets/s06.jpg'],
- ['Nails & Paw Care','(clipping & filing, paws included)','✧','Included in <b>Basic & Full</b>','assets/s08.jpg'],
- ['Perfume Finish','(the final spritz)','❋','Included in <b>every groom</b>','assets/size-cat.webp'],
- ['Anal Glands','(done gently, full service)','✚','Included in <b>Full Grooming</b>','assets/s10.jpg'],
- ['15 Add-ons','(pick them when you book)','＋','Ask on <b>WhatsApp</b>','assets/size-medium.webp'],
+ ['Full Grooming','(cut, wash, nails, ears, teeth & perfume)','✂','From <b>AED 230</b> · VAT included','assets/arc-golden.webp'],
+ ['Basic Grooming','(wash, nails, ears, eyes & brushing)','♨','From <b>AED 180</b> · VAT included','assets/arc-yorkie.webp'],
+ ['Shower & Blowdry','(for clean skin & healthy coat)','◍','From <b>AED 150</b> · VAT included','assets/arc-poodle.webp'],
+ ['Haircut / Shave','(the shape, finished by hand)','✄','From <b>AED 150</b> · VAT included','assets/arc-poodle.webp'],
+ ['Cat Grooming','(gentle, cat-safe handling)','♡','<b>AED 150–230</b> · VAT included','assets/arc-cat.webp'],
+ ['Bird Grooming','(feather trim, beak & nails)','✿','<b>AED 150</b> · VAT included','assets/arc-yorkie.webp'],
+ ['Rabbit Grooming','(gentle wash & brushing)','❀','<b>AED 150</b> · VAT included','assets/arc-yorkie.webp'],
+ ['Teeth Brushing','(gentle brush, fresher breath)','✦','Included in <b>Full Grooming</b>','assets/arc-golden.webp'],
+ ['Ear & Eye Cleaning','(cleaned & checked, every visit)','◎','Included in <b>Basic & Full</b>','assets/arc-poodle.webp'],
+ ['Nails & Paw Care','(clipping & filing, paws included)','✧','Included in <b>Basic & Full</b>','assets/arc-yorkie.webp'],
+ ['Perfume Finish','(the final spritz)','❋','Included in <b>every groom</b>','assets/arc-cat.webp'],
+ ['Anal Glands','(done gently, full service)','✚','Included in <b>Full Grooming</b>','assets/arc-golden.webp'],
+ ['15 Add-ons','(pick them when you book)','＋','Ask on <b>WhatsApp</b>','assets/arc-yorkie.webp'],
 ];
 if($('#arcNodes')){
  $('#arcNodes').innerHTML=ARC.map((a,i)=>
@@ -171,22 +171,22 @@ if(wheel){
 
 /* ---- services: size cards + price panel (all 18 services) ---- */
 const SIZES=[
- {n:'Cat',sub:'All breeds',br:'Persian, Ragdoll, British Shorthair & more',img:'assets/size-cat.webp',items:[
+ {n:'Cat',sub:'All breeds',br:'Persian, Ragdoll, British Shorthair & more',img:'assets/arc-cat.webp',items:[
   ['Shower & Blowdry',150,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',150,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',180,'45 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',230,'60 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Small',sub:'Up to ~10 kg',br:'Chihuahua, Maltese, Shih Tzu, Yorkie',img:'assets/size-small.webp',items:[
+ {n:'Small',sub:'Up to ~10 kg',br:'Chihuahua, Maltese, Shih Tzu, Yorkie',img:'assets/arc-poodle.webp',items:[
   ['Shower & Blowdry',150,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',150,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',185,'60 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',250,'75 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Medium',sub:'~10–25 kg',br:'Cocker Spaniel, Schnauzer, Beagle, Poodle',img:'assets/size-medium.webp',items:[
+ {n:'Medium',sub:'~10–25 kg',br:'Cocker Spaniel, Schnauzer, Beagle, Poodle',img:'assets/arc-yorkie.webp',items:[
   ['Shower & Blowdry',170,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',170,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',215,'75 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',270,'75 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Large',sub:'25 kg and up',br:'Golden Retriever, Husky, Labrador, Akita',img:'assets/size-large.webp',items:[
+ {n:'Large',sub:'25 kg and up',br:'Golden Retriever, Husky, Labrador, Akita',img:'assets/arc-golden.webp',items:[
   ['Shower & Blowdry',190,'75 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',190,'75 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',249,'90 mins · Wash, nails, ears, eyes, brushing, perfume'],
