@@ -91,10 +91,12 @@ if(wheel){
    <span class="price">AED ${pr.full}<small style="color:var(--yel)">AED ${pr.basic}</small></span></div>
    <p style="margin-top:18px"><a class="svc-view" href="booking.html">Book this groom →</a></p>`;};
  const place=f=>btns.forEach((b,i)=>{const a=(i-f)*STEP;
-  b.style.transform=`rotate(${a}deg) translateY(-50%)`;b.style.opacity=Math.max(.08,1-Math.abs(i-f)*.22)});
+  b.style.transform=`rotate(${a}deg) translateY(-50%)`;b.style.opacity=Math.max(.1,1-Math.abs(i-f)*.17)});
  const pinEl=$('#wheelPin');
  const onScroll=()=>{const r=pinEl.getBoundingClientRect(),total=pinEl.offsetHeight-innerHeight;
-  const p=Math.min(1,Math.max(0,-r.top/total)),f=p*(BREEDS.length-1);place(f);spec(Math.round(f))};
+  const p=Math.min(1,Math.max(0,-r.top/total)),f=p*(BREEDS.length-1);place(f);spec(Math.round(f));
+  if(innerWidth<900){const h=document.querySelector('.wheel-panel');const o=Math.max(0,1-p*10);
+   h.querySelector('h2').style.opacity=o;h.querySelector('p').style.opacity=o}};
  btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i,total=pinEl.offsetHeight-innerHeight;
   scrollTo({top:pinEl.offsetTop+total*i/(BREEDS.length-1),behavior:'smooth'})});
  addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});

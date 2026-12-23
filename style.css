@@ -126,6 +126,9 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .wheel{position:absolute;left:-743px;top:-19px;width:1026px;height:1026px}
 .wheel button{position:absolute;left:50%;top:50%;transform-origin:0 0;font-size:64px;font-weight:300;line-height:1;color:rgba(255,246,232,.5);white-space:nowrap;padding-left:460px;text-align:left}
 .wheel button.on{color:var(--yel);font-style:italic;font-weight:400}
+.wheel::before{content:"";position:absolute;inset:53px;border:1px solid rgba(255,246,232,.22);border-radius:50%}
+.wheel button::before{content:"";position:absolute;left:438px;top:50%;width:16px;border-top:1px solid rgba(255,246,232,.5)}
+.wheel button.on::before{border-color:var(--yel)}
 .wheel-panel{position:absolute;left:58.8%;right:40px;top:128px}
 .wheel-panel h2{font-size:80px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .wheel-panel>p{margin:16px 0 0;width:384px;color:rgba(255,246,232,.85)}
@@ -205,12 +208,15 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
  .svc-hero-in{left:16px;right:16px;bottom:40px;grid-template-columns:1fr;gap:24px}
  .svc-hero h1{font-size:52.8px}
  .wheel-pin{height:calc(100vh + 4200px)}
- .wheel{left:-448px;top:255px;width:499px;height:499px}
- .wheel button{font-size:41.6px;padding-left:228px}
- .wheel-panel{left:16px;right:16px;top:64px}
- .wheel-panel h2{font-size:52.8px}
- .wheel-panel>p{width:auto}
- #wheelSpec{margin-top:170px;width:auto}
+ .wheel{left:-448px;top:calc(47% - 250px);width:499px;height:499px}
+ .wheel::before{inset:26px}
+ .wheel button{font-size:41.6px;padding-left:245px}
+ .wheel button::before{left:224px;width:13px}
+ .wheel-panel{left:16px;right:16px;top:0;bottom:0}
+ .wheel-panel h2{font-size:44px;margin-top:92px}
+ .wheel-panel>p{width:auto;font-size:16px}
+ #wheelSpec{position:absolute;left:-16px;right:-16px;bottom:0;margin:0;width:auto;background:var(--ink);padding:6px 16px 22px;box-shadow:0 -30px 40px var(--ink)}
+ .spec{font-size:17px}
  .sizes{padding-top:64px}
  .sizes h2{font-size:52.8px;padding:0 16px}
  .sizes>p{padding:0 16px;width:auto}
