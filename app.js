@@ -34,7 +34,7 @@ if(pin){
  const onScroll=()=>{
   const r=pin.getBoundingClientRect(),total=pin.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/total)),f=p*(SERVICES.length-1);
-  const figs=[...rail.children],step=figs[0].offsetWidth+innerWidth*.09;
+  const figs=[...rail.children],step=figs[0].offsetWidth+parseFloat(getComputedStyle(rail).gap);
   rail.style.transform=`translateX(${-f*step}px)`;
   figs.forEach((fg,i)=>{const d=Math.abs(i-f);fg.style.opacity=Math.max(.12,1-d*.75);fg.style.transform=`scale(${1-Math.min(.22,d*.16)})`});
   setText(Math.round(f));

@@ -257,3 +257,9 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 @media(max-width:700px){.circ-card{margin-top:-31svh;margin-left:-36vw}}
 .circ-card{width:min(300px,68vw);height:min(410px,58svh);margin:-205px 0 0 -150px}
 @media(max-width:700px){.circ-card{margin-top:-29svh;margin-left:-34vw}}
+@media(max-width:700px){
+ .svc-rail{left:16px;top:9%;gap:20px}
+ .svc-rail figure{width:74vw}
+ .svc-rail img{height:48svh}
+ .svc-text{bottom:5%}
+}
