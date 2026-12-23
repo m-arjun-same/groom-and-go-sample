@@ -60,7 +60,8 @@ function summary(){
   ['When',state.date!=null?fmt(days[state.date])+(state.time?` · ${state.time}`:''):'—'],
   ['Where',el('area').value||'—'],
  ];
- el('sumRows').innerHTML=rows.map(([k,v])=>`<div class="sum-row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ el('sumRows').innerHTML=rows.map(([k,v])=>`<div class="sum-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
  el('sumAmt').textContent=s?`AED ${s[1]}`:'—';
 }
 el('petChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
