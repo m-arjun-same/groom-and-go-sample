@@ -454,3 +454,22 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 @media(max-width:900px){.car-wrap{height:500px}.car-card{margin-left:-120px}}
 .car-card{width:300px}
 @media(max-width:900px){.car-card{width:240px}}
+
+/* landing sections, existing UI */
+.ba{position:relative;height:560px;overflow:hidden;margin-top:36px;cursor:ew-resize;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-before{position:absolute;inset:0;overflow:hidden;width:50%}
+.ba-before img{width:100vw;max-width:none}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--yel);transform:translateX(-50%)}
+.ba-handle:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--yel);color:var(--ink);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.ba-tag{position:absolute;top:18px;background:rgba(20,20,20,.75);color:var(--cream);padding:6px 14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ba-tag.l{left:18px}.ba-tag.r{right:18px}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.why-grid.three{grid-template-columns:repeat(3,1fr)}
+.why{border:1px solid rgba(255,246,232,.18);padding:26px}
+.why span{color:var(--yel);font-size:26px}
+.why img{width:100%;height:230px;object-fit:cover;margin-bottom:18px}
+.why h3{font-size:27px;font-weight:400;margin:14px 0 10px}
+.why p{color:rgba(255,246,232,.78);line-height:1.55}
+.areas{font-size:24px;line-height:1.7;margin:34px 0 20px;max-width:1000px}
+@media(max-width:900px){.ba{height:380px}.why-grid,.why-grid.three{grid-template-columns:1fr}.areas{font-size:18px}}

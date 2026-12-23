@@ -262,3 +262,16 @@ if(car){
   if(dx<-50)$('#carNext').click(); else if(dx>50)$('#carPrev').click();});
  addEventListener('resize',layout);layout();
 }
+
+/* before/after slider */
+const ba=$('#ba');
+if(ba){
+ const before=ba.querySelector('.ba-before'),handle=ba.querySelector('.ba-handle');
+ const set=x=>{const r=ba.getBoundingClientRect();
+  const p=Math.min(96,Math.max(4,(x-r.left)/r.width*100));
+  before.style.width=p+'%';handle.style.left=p+'%';};
+ let drag=false;
+ ba.addEventListener('pointerdown',e=>{drag=true;set(e.clientX);});
+ addEventListener('pointermove',e=>drag&&set(e.clientX));
+ addEventListener('pointerup',()=>drag=false);
+}
