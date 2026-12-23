@@ -15,10 +15,10 @@ $$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('flipped'));
 
 /* ---- landing: pinned services ---- */
 const SERVICES=[
- {n:'Full Grooming',img:'assets/s09.webp',alt:'Poodle being scissor-finished',d:'Haircut or shave, wash and blow-dry, nails, ears, eyes, teeth and perfume. The complete reset, at your door.',p:'From AED 230'},
- {n:'Basic Grooming',img:'assets/arc-yorkie.png?v=15',alt:'Dog enjoying a shower in the van',d:'Wash and blow-dry, nail clipping and filing, ear and eye cleaning, brushing and perfume.',p:'From AED 180'},
- {n:'Shower & Blowdry',img:'assets/arc-yorkie.png?v=15',alt:'Spaniel covered in shampoo foam',d:'A deep wash, a proper blow-dry, a brush-out and a spritz of perfume. For the weeks between cuts.',p:'From AED 150'},
- {n:'Haircut & Shave',img:'assets/s05.jpg',alt:'Small dog getting a scissor cut',d:'Cut or shave to your brief, brushed out and finished with perfume. No shower, all shape.',p:'From AED 150'},
+ {n:'Full Grooming',img:'assets/svc-full.webp',alt:'Poodle being scissor-finished',d:'Haircut or shave, wash and blow-dry, nails, ears, eyes, teeth and perfume. The complete reset, at your door.',p:'From AED 230'},
+ {n:'Basic Grooming',img:'assets/s08.jpg',alt:'Dog enjoying a shower in the van',d:'Wash and blow-dry, nail clipping and filing, ear and eye cleaning, brushing and perfume.',p:'From AED 180'},
+ {n:'Shower & Blowdry',img:'assets/svc-shower.webp',alt:'Spaniel covered in shampoo foam',d:'A deep wash, a proper blow-dry, a brush-out and a spritz of perfume. For the weeks between cuts.',p:'From AED 150'},
+ {n:'Haircut & Shave',img:'assets/svc-cut.webp',alt:'Small dog getting a scissor cut',d:'Cut or shave to your brief, brushed out and finished with perfume. No shower, all shape.',p:'From AED 150'},
  {n:'Cat Grooming',img:'assets/s03.webp',alt:'White cat calm on the grooming table',d:'Gentle, dog-free and unhurried. Shower, cut, basic or full — priced AED 150 to 230.',p:'AED 150–230'},
  {n:'Bird & Rabbit',img:'assets/s16.jpg',alt:'Red parrot portrait',d:'Feather trim, beak and nails for birds; a gentle wash, brush and nail care for rabbits.',p:'AED 150'},
 ];
@@ -171,22 +171,22 @@ if(wheel){
 
 /* ---- services: size cards + price panel (all 18 services) ---- */
 const SIZES=[
- {n:'Cat',sub:'All breeds',br:'Persian, Ragdoll, British Shorthair & more',img:'assets/arc-cat.png?v=15',items:[
+ {n:'Cat',sub:'All breeds',br:'Persian, Ragdoll, British Shorthair & more',img:'assets/size-cat.webp',items:[
   ['Shower & Blowdry',150,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',150,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',180,'45 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',230,'60 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Small',sub:'Up to ~10 kg',br:'Chihuahua, Maltese, Shih Tzu, Yorkie',img:'assets/arc-poodle.png?v=15',items:[
+ {n:'Small',sub:'Up to ~10 kg',br:'Chihuahua, Maltese, Shih Tzu, Yorkie',img:'assets/size-small.webp',items:[
   ['Shower & Blowdry',150,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',150,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',185,'60 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',250,'75 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Medium',sub:'~10–25 kg',br:'Cocker Spaniel, Schnauzer, Beagle, Poodle',img:'assets/arc-yorkie.png?v=15',items:[
+ {n:'Medium',sub:'~10–25 kg',br:'Cocker Spaniel, Schnauzer, Beagle, Poodle',img:'assets/size-medium.webp',items:[
   ['Shower & Blowdry',170,'60 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',170,'60 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',215,'75 mins · Wash, nails, ears, eyes, brushing, perfume'],
   ['Full Grooming',270,'75 mins · Cut, wash, nails, ears, eyes, teeth, anal glands, perfume']]},
- {n:'Large',sub:'25 kg and up',br:'Golden Retriever, Husky, Labrador, Akita',img:'assets/arc-golden.png?v=15',items:[
+ {n:'Large',sub:'25 kg and up',br:'Golden Retriever, Husky, Labrador, Akita',img:'assets/size-large.webp',items:[
   ['Shower & Blowdry',190,'75 mins · Wash, blow-dry, brushing, perfume'],
   ['Haircut / Shave',190,'75 mins · Cut or shave, brushing, perfume'],
   ['Basic Grooming',249,'90 mins · Wash, nails, ears, eyes, brushing, perfume'],

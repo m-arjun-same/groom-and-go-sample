@@ -682,3 +682,11 @@ footer .giant{background:none;color:rgba(255,233,221,.65);font-family:Anton,sans
 .arc-price{color:#4a5a63}
 nav .logo,nav .menu-btn{color:#fff;mix-blend-mode:difference}
 .mdc-dog{height:72svh;bottom:6%}
+/* footer visibility fix */
+footer{background:#141414;color:#fff6e8}
+footer h2{color:#fff6e8}
+footer h4{color:#fff000}
+footer a{color:#fff6e8}
+.foot-cols li{color:rgba(255,246,232,.85)}
+.foot-base{color:rgba(255,246,232,.7)}
+footer .giant{font-size:clamp(56px,13.5vw,210px);line-height:1;color:#fff000;white-space:nowrap;overflow:visible;text-align:center}
