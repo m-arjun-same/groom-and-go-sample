@@ -234,44 +234,32 @@ if(arcWrap&&arcPet&&matchMedia('(hover:hover)').matches){
  arcWrap.addEventListener('mouseleave',()=>arcPet.style.transform='');
 }
 
-/* circular gallery carousel + flip */
-const car=$('#extraCar');
-if(car){
- const cards=[...car.children];let idx=1,rot=0;
- const layout=()=>{
-  const R=Math.min(620,innerWidth*.42);
+/* circular gallery: scroll rotates, tap flips */
+const circ=$('#extraCar'),circPin=$('#circPin');
+if(circ&&circPin){
+ const cards=[...circ.children];let cur=-1;
+ const layout=f=>{
+  const R=Math.min(680,innerWidth*.46);
   cards.forEach((c,i)=>{
-   let d=i-idx; const n=cards.length;
-   if(d>n/2)d-=n; if(d<-n/2)d+=n;
-   const ang=d*0.42;
-   const x=Math.sin(ang)*R, y=(1-Math.cos(ang))*R*.32, z=Math.cos(ang);
-   c.style.transform=`translate(${x}px,${y}px) rotateY(${-ang*57}deg) rotateZ(${d*3}deg) scale(${.72+z*.28})`;
-   c.style.zIndex=Math.round(z*10);
-   c.style.opacity=Math.abs(d)>2.5?.15:1;
+   let d=i-f;const n=cards.length;
+   if(d>n/2)d-=n;if(d<-n/2)d+=n;
+   const ang=d*0.40;
+   const x=Math.sin(ang)*R, y=(1-Math.cos(ang))*R*.30;
+   c.style.transform=`translate(${x}px,${y}px) rotateY(${-ang*57}deg) scale(${.74+Math.cos(ang)*.26})`;
+   c.style.zIndex=Math.round(Math.cos(ang)*10);
+   c.style.opacity=Math.abs(d)>2.6?.12:1;
   });
+  cur=Math.round(f)%cards.length;
+ };
+ const onScroll=()=>{
+  const r=circPin.getBoundingClientRect(),total=circPin.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  layout(p*(cards.length-1));
  };
  cards.forEach((c,i)=>c.onclick=()=>{
-  if(i!==idx){idx=i;layout();}
-  else c.classList.toggle('flipped');});
- $('#carPrev').onclick=()=>{idx=(idx-1+cards.length)%cards.length;layout();};
- $('#carNext').onclick=()=>{idx=(idx+1)%cards.length;layout();};
- let sx=null;
- car.addEventListener('pointerdown',e=>sx=e.clientX);
- addEventListener('pointerup',e=>{
-  if(sx===null)return;const dx=e.clientX-sx;sx=null;
-  if(dx<-50)$('#carNext').click(); else if(dx>50)$('#carPrev').click();});
- addEventListener('resize',layout);layout();
-}
-
-/* before/after slider */
-const ba=$('#ba');
-if(ba){
- const before=ba.querySelector('.ba-before'),handle=ba.querySelector('.ba-handle');
- const set=x=>{const r=ba.getBoundingClientRect();
-  const p=Math.min(96,Math.max(4,(x-r.left)/r.width*100));
-  before.style.width=p+'%';handle.style.left=p+'%';};
- let drag=false;
- ba.addEventListener('pointerdown',e=>{drag=true;set(e.clientX);});
- addEventListener('pointermove',e=>drag&&set(e.clientX));
- addEventListener('pointerup',()=>drag=false);
+  if(i===cur)c.classList.toggle('flipped');
+  else{const total=circPin.offsetHeight-innerHeight;
+   scrollTo({top:circPin.offsetTop+total*i/(cards.length-1),behavior:'smooth'});}});
+ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+ addEventListener('resize',onScroll);onScroll();
 }

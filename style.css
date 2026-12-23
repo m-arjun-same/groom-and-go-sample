@@ -473,3 +473,24 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
 .why p{color:rgba(255,246,232,.78);line-height:1.55}
 .areas{font-size:24px;line-height:1.7;margin:34px 0 20px;max-width:1000px}
 @media(max-width:900px){.ba{height:380px}.why-grid,.why-grid.three{grid-template-columns:1fr}.areas{font-size:18px}}
+
+/* circular gallery (21st.dev style, own code) */
+.circ-pin{height:380vh;background:#141414;position:relative}
+.circ-stage{position:sticky;top:0;height:100svh;overflow:hidden;text-align:center;padding:84px 20px 0;color:var(--cream)}
+.circ-stage .big{font-size:clamp(38px,5vw,72px)}
+.circ-hint{color:rgba(255,246,232,.6);margin-top:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.circ{position:absolute;inset:0;perspective:1600px}
+.circ-card{position:absolute;left:50%;top:54%;width:290px;height:400px;margin:-200px 0 0 -145px;cursor:pointer;will-change:transform}
+.circ-card .car-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.circ-card.flipped .car-inner{transform:rotateY(180deg)}
+.circ-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;overflow:hidden;background:#1c1c1a;text-align:left}
+.circ-face.front img{width:100%;height:100%;object-fit:cover;display:block}
+.circ-label{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.circ-label h3{font-size:27px;font-weight:400}
+.circ-label span{color:var(--yel);font-style:italic}
+.circ-face.back{transform:rotateY(180deg);background:var(--yel);color:var(--ink);padding:26px}
+.circ-face.back .eyebrow{color:#6b6200}
+.circ-face.back h3{font-size:32px;font-weight:400;margin:14px 0}
+.circ-face.back p{font-size:18px;line-height:1.5}
+.circ-face.back a{display:inline-block;margin-top:24px;color:var(--ink);font-weight:700}
+@media(max-width:900px){.circ-card{width:230px;height:340px;margin:-170px 0 0 -115px}}
