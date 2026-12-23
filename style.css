@@ -414,3 +414,13 @@ footer h2{font-size:64px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
  .h3-center{width:250px;bottom:7%}
  .h3-thumb{display:none}
 }
+
+/* second section: armor-style bg + circle */
+.arc-pin{background:#141414}
+.arc-sec{background:#141414}
+.arc-title{font-family:Inter,system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(52px,8.5vw,124px);line-height:.92;font-style:normal;position:relative;z-index:1}
+.arc-sub{font-family:Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.arc-wrap{margin-top:-30px;z-index:2}
+.arc-pet{height:460px}
+.arc-line path{stroke:rgba(255,255,255,.75);stroke-width:2}
+@media(max-width:900px){.arc-title{font-size:15vw}.arc-pet{height:340px}.arc-wrap{margin-top:-10px}}
