@@ -29,16 +29,37 @@ const PETS=[
 const ADDONS=['Teeth brushing','Ear & eye cleaning','Nail clipping & filing','Paw care','Perfume finish','De-shedding help','Matted coat care'];
 const AREAS=['Al Barsha','Al Quoz','Al Warqa','Arabian Ranches','Business Bay','Damac Hills','Deira','Discovery Gardens','Downtown Dubai','Dubai Hills','Dubai Marina','Dubai Silicon Oasis','Emirates Hills','Festival City','International City','Jebel Ali','JLT','Jumeirah','Jumeirah Village Circle','Mirdif','Motor City','Muhaisnah','Palm Jumeirah','Rashidiya','Remraam','Sports City','Springs / Meadows','The Villa','Umm Suqeim','Other area'];
 const TIMES=['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','8:00 PM'];
-const state={pet:null,svc:null,addons:new Set(),date:null,time:null};
+const state={pet:null,svc:null,addons:new Set(),dateObj:null,time:null};
 const el=id=>document.getElementById(id);
 
 el('petChips').innerHTML=PETS.map((p,i)=>`<button class="chip" data-i="${i}">${p.n}<small>${p.sub}</small></button>`).join('');
 el('addonChips').innerHTML=ADDONS.map(a=>`<button class="chip" data-a="${a}">${a}</button>`).join('');
 el('area').innerHTML='<option value="">Choose your area…</option>'+AREAS.map(a=>`<option>${a}</option>`).join('');
 
-const days=[];const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d)}
-el('dateChips').innerHTML=days.map((d,i)=>`<button class="chip" data-i="${i}">${i===0?'Today':i===1?'Tomorrow':fmt(d)}<small>${fmt(d)}</small></button>`).join('');
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const today=new Date();today.setHours(0,0,0,0);
+let calMonth=new Date(today.getFullYear(),today.getMonth(),1);
+function renderCal(){
+ const y=calMonth.getFullYear(),m=calMonth.getMonth();
+ const first=new Date(y,m,1),startDay=(first.getDay()+6)%7,daysIn=new Date(y,m+1,0).getDate();
+ const maxMonth=new Date(today.getFullYear(),today.getMonth()+2,1);
+ let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="dow">${d}</span>`).join('');
+ for(let i=0;i<startDay;i++)cells+='<span class="blank"></span>';
+ for(let d=1;d<=daysIn;d++){
+  const date=new Date(y,m,d),past=date<today;
+  const on=state.dateObj&&date.getTime()===state.dateObj.getTime();
+  cells+=`<button data-d="${d}" ${past?'disabled':''} class="${date.getTime()===today.getTime()?'today':''} ${on?'on':''}">${d}</button>`;
+ }
+ el('cal').innerHTML=`<div class="cal-head">
+  <button id="calPrev" ${calMonth<=new Date(today.getFullYear(),today.getMonth(),1)?'disabled':''} aria-label="Previous month">←</button>
+  <h3>${calMonth.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h3>
+  <button id="calNext" ${calMonth>=maxMonth?'disabled':''} aria-label="Next month">→</button></div>
+  <div class="cal-grid">${cells}</div>`;
+ el('calPrev').onclick=()=>{calMonth.setMonth(calMonth.getMonth()-1);renderCal()};
+ el('calNext').onclick=()=>{calMonth.setMonth(calMonth.getMonth()+1);renderCal()};
+ el('cal').querySelectorAll('.cal-grid button').forEach(b=>b.onclick=()=>{
+  state.dateObj=new Date(y,m,+b.dataset.d);renderCal();summary()});
+}
 el('timeChips').innerHTML=TIMES.map(t=>`<button class="chip" data-t="${t}">${t}</button>`).join('');
 
 function renderSvc(){
@@ -57,7 +78,7 @@ function summary(){
   ['Pet',p?(petName?`${petName} · `:'')+p.n+(breed?` (${breed})`:''):'—'],
   ['Groom',s?s[0]:'—'],
   ['Add-ons',state.addons.size?[...state.addons].join(', '):'None'],
-  ['When',state.date!=null?fmt(days[state.date])+(state.time?` · ${state.time}`:''):'—'],
+  ['When',state.dateObj?fmt(state.dateObj)+(state.time?` · ${state.time}`:''):'—'],
   ['Where',el('area').value||'—'],
  ];
  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -71,9 +92,7 @@ el('petChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
 el('addonChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
  const a=b.dataset.a;state.addons.has(a)?state.addons.delete(a):state.addons.add(a);
  b.classList.toggle('on');summary()});
-el('dateChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
- state.date=+b.dataset.i;
- el('dateChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));summary()});
+
 el('timeChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
  state.time=b.dataset.t;
  el('timeChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));summary()});
@@ -83,7 +102,7 @@ el('bookBtn').onclick=()=>{
  const need=[];
  if(state.pet==null)need.push(['your pet','stepPet']);
  if(state.svc==null)need.push(['a groom','stepSvc']);
- if(state.date==null||!state.time)need.push(['date & time','stepWhen']);
+ if(!state.dateObj||!state.time)need.push(['date & time','stepWhen']);
  if(!el('yourName').value.trim()||!el('yourPhone').value.trim()||!el('area').value)need.push(['your name, number & area','stepYou']);
  if(need.length){
   el('miss').textContent='Almost there — just add '+need.map(n=>n[0]).join(', ')+'.';
@@ -99,7 +118,7 @@ el('bookBtn').onclick=()=>{
   el('petNotes').value.trim()?`Pet notes: ${el('petNotes').value.trim()}`:null,
   `Service: ${s[0]} — AED ${s[1]} (VAT included)`,
   state.addons.size?`Add-ons: ${[...state.addons].join(', ')}`:null,
-  `Date & time: ${fmt(days[state.date])} at ${state.time}`,
+  `Date & time: ${fmt(state.dateObj)} at ${state.time}`,
   `Name: ${el('yourName').value.trim()}`,
   `Phone: ${el('yourPhone').value.trim()}`,
   `Area: ${el('area').value}${el('address').value.trim()?' — '+el('address').value.trim():''}`,
@@ -109,4 +128,4 @@ el('bookBtn').onclick=()=>{
  ].filter(Boolean).join('\n');
  window.open('https://wa.me/971552450910?text='+encodeURIComponent(lines),'_blank');
 };
-renderSvc();summary();
+renderSvc();renderCal();summary();

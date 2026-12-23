@@ -61,6 +61,20 @@
  .sum-total{flex:1;text-align:left}
  .book-btn{padding:15px 18px}
 }
+
+.cal{border:1px solid var(--line);padding:16px;background:#fffdf8}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-head h3{font-size:22px;font-weight:400}
+.cal-head button{width:34px;height:34px;border:1px solid var(--line);font-size:16px}
+.cal-head button:disabled{opacity:.3}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-grid .dow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:4px 0}
+.cal-grid button{aspect-ratio:1;font-size:15.5px;border:1px solid transparent;transition:.15s}
+.cal-grid button:hover:not(:disabled){border-color:var(--ink)}
+.cal-grid button:disabled{opacity:.25;cursor:default}
+.cal-grid button.today{border-color:var(--ink);font-weight:700}
+.cal-grid button.on{background:var(--yel);border-color:var(--ink);font-weight:700;font-style:italic}
+.cal-grid .blank{aspect-ratio:1}
 </style>
 </head>
 <body>
@@ -97,7 +111,7 @@
 </div>
 <div>
   <section class="blk" id="stepWhen"><h2><span>3</span>Day &amp; time</h2>
-    <div class="chips" id="dateChips"></div>
+    <div class="cal" id="cal"></div>
     <div class="chips" id="timeChips" style="margin-top:10px"></div>
   </section>
   <section class="blk" id="stepYou"><h2><span>4</span>You &amp; your door</h2>
